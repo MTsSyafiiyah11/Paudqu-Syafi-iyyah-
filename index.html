@@ -155,7 +155,7 @@ function csv(t){const o=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){con
 const jn=v=>{const u=(v||'').trim().toUpperCase();return JN.includes(u)?u:'LAINNYA'};
 async function live(k){
   const t=csv(await get(k));
-  if(!t.length||!/timestamp/i.test(t[0][0]))throw 0;
+  if(!t.length||!/timestamp|cap waktu/i.test(t[0][0]))throw 0;
   const cols=[];t[0].forEach((x,i)=>{if(i>=8&&x.trim())cols.push(i)});
   const names=cols.map(i=>t[0][i].replace(/^\s*\[|\]\s*$/g,'').trim());
   const ents=t.slice(1).filter(r=>(r[4]||'').trim()).map(r=>[k,(r[1]||'').trim(),(r[3]||'').trim(),r[4].trim(),(r[5]||'').trim(),jn(r[6]),cols.map(i=>parseFloat(String(r[i]||'').replace(',','.')))]);
